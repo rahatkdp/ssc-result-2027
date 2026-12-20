@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rahatkdp.github.io/ssc-result-2027/sitemap.xml
