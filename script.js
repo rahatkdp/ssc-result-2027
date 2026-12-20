@@ -1,51 +1,51 @@
-// SSC Result 2027 BD Guide v3 — tools run only in your browser.
+// SSC Result 2027 BD Guide v4 — light only, tools run only in your browser.
 // Roll/registration numbers are never collected, sent or stored by this site.
-// Theme default is LIGHT for every first visit; dark only if the user chooses it.
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  // Theme: inline head script already set light (or saved choice) before CSS painted.
-  var themeBtn = $("#theme-toggle");
-  function syncThemeUI() {
-    var dark = document.documentElement.getAttribute("data-theme") === "dark";
-    if (themeBtn) {
-      themeBtn.textContent = dark ? "☀️ Light" : "🌙 Dark";
-      themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
-      themeBtn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-    }
-    var meta = $("#theme-color");
-    if (meta) meta.setAttribute("content", dark ? "#052e22" : "#006a4e");
-  }
-  syncThemeUI();
-  if (themeBtn) themeBtn.addEventListener("click", function () {
-    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("ssc-theme", next); } catch (e) {}
-    syncThemeUI();
-  });
-
-  // Mobile nav + More menu behaviour
-  var menuBtn = $("#menu-toggle"), nav = $("#main-nav"), more = $(".more-menu");
-  function closeNav() {
-    if (nav) nav.classList.remove("open");
+  // Header menus: mobile hamburger panel + desktop More Guides dropdown
+  var menuBtn = $("#menu-toggle"), mobileNav = $("#mobile-nav");
+  var moreBtn = $("#more-toggle"), morePanel = $("#more-panel");
+  function closeMobile() {
+    if (mobileNav) mobileNav.hidden = true;
     if (menuBtn) { menuBtn.setAttribute("aria-expanded", "false"); menuBtn.setAttribute("aria-label", "Open menu"); }
   }
-  if (menuBtn && nav) {
+  function closeMore() {
+    if (morePanel) morePanel.hidden = true;
+    if (moreBtn) moreBtn.setAttribute("aria-expanded", "false");
+  }
+  if (menuBtn && mobileNav) {
     menuBtn.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
+      var open = mobileNav.hidden;
+      mobileNav.hidden = !open;
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
-    $$("a", nav).forEach(function (a) { a.addEventListener("click", closeNav); });
+    $$("a", mobileNav).forEach(function (a) { a.addEventListener("click", closeMobile); });
+  }
+  if (moreBtn && morePanel) {
+    moreBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = morePanel.hidden;
+      morePanel.hidden = !open;
+      moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    $$("a", morePanel).forEach(function (a) { a.addEventListener("click", closeMore); });
   }
   document.addEventListener("click", function (e) {
-    if (more && more.open && !more.contains(e.target)) more.open = false;
-    if (nav && nav.classList.contains("open") && !nav.contains(e.target) && e.target !== menuBtn) closeNav();
+    if (morePanel && !morePanel.hidden && !morePanel.contains(e.target) && e.target !== moreBtn) closeMore();
+    var header = $("header.site");
+    if (mobileNav && !mobileNav.hidden && header && !header.contains(e.target)) closeMobile();
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { closeNav(); if (more) more.open = false; }
+    if (e.key === "Escape") { closeMobile(); closeMore(); }
+  });
+  // Mark current page in the sticky bottom bar
+  var here = window.location.pathname.split("/").pop() || "index.html";
+  $$(".bottom-bar a").forEach(function (a) {
+    if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
   });
 
   // Copy with honest fallback + live announcement
@@ -75,8 +75,9 @@
       if (el) copyText(el.textContent.trim(), btn);
     });
   });
-  var shareBtn = $("#share-copy");
-  if (shareBtn) shareBtn.addEventListener("click", function () { copyText(window.location.href, shareBtn); });
+  $$("[data-share-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () { copyText(window.location.href, btn); });
+  });
 
   function digits(v) { return (v || "").replace(/\D/g, ""); }
   function smsText(boardValue, roll, year) {
