@@ -1,4 +1,4 @@
-/* SSC Result 2027 BD Guide v5 (v4 + aligned breadcrumb) — mobile-first, light only, Bangladesh green/red. Tables fit phones, no sideways scroll. */
+/* SSC Result 2027 BD Guide v7 (calm finder; v6 breadcrumb cache-bust) — mobile-first, light only, Bangladesh green/red. Tables fit phones, no sideways scroll. */
 :root{--bg:#f2f7ef;--bg2:#e6f1e4;--card:#fff;--card2:#eef6ec;--text:#12261a;--muted:#3d5546;--line:#c4dcc8;--green:#006a4e;--green2:#0b7a3e;--green-dark:#004d38;--green-soft:#dff0e2;--red:#c8102e;--red-dark:#9c0c24;--red-soft:#fdecef;--link:#00573f;--track:#d7e9da;--shadow:0 8px 26px rgba(0,77,56,.10);--radius:16px;--header-bg:linear-gradient(115deg,#004d38,#006a4e 58%,#0b7a3e);--hero-bg:linear-gradient(125deg,#004d38,#006a4e 55%,#0b7a3e);--footer-bg:#073b2c;--focus:#c8102e}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -201,3 +201,28 @@ table.resp-table td::before{content:none}
 nav.crumbs ol{list-style:none;margin:0;padding:5px 7px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px}
 nav.crumbs li{display:inline-flex;align-items:center;list-style:none}
 nav.crumbs li::marker{content:""}
+
+/* v7: calm result finder — spacious, fewer boxes/colours (Rahatul: busy/annoying) */
+#finder{padding:26px 20px}
+@media(min-width:920px){#finder{padding:34px 38px}}
+#finder h2{margin-bottom:.35em}
+.finder-intro{color:var(--muted);font-size:.98rem;line-height:1.6;max-width:640px;margin:0 0 6px}
+.finder-flow{color:#6b8574;font-size:.88rem;font-weight:600;margin:0 0 24px}
+.finder-flow span{color:#a7bfae;margin:0 4px}
+#finder .finder-grid{grid-template-columns:1fr;gap:18px}
+@media(min-width:640px){#finder .finder-grid{grid-template-columns:1fr 1fr;gap:20px 24px}}
+#finder label{font-size:.88rem;font-weight:620;color:#33513e;margin-bottom:7px}
+#finder select,#finder input[type="text"]{min-height:56px;padding:14px 15px;border:1px solid #cfded2;border-radius:12px;background:#fbfdfb}
+#finder select:focus,#finder input[type="text"]:focus{border-color:var(--green2);background:#fff;box-shadow:0 0 0 3px var(--green-soft);outline:none}
+#finder .dest-label{font-size:.95rem;font-weight:680;color:#33513e;margin:28px 0 10px}
+#finder .radio-row{gap:12px}
+#finder .radio-card{background:#fff;border:1px solid #d8e6da;border-radius:14px;padding:16px 18px;line-height:1.5}
+#finder .radio-card strong{font-weight:660}
+#finder .radio-card:has(input:checked){border-color:var(--green2);background:#f2f8f2;box-shadow:none}
+#finder .output{background:#f7faf7;border:1px solid #dfeadd;border-radius:14px;padding:16px 18px;margin-top:18px}
+#finder .output-label{color:var(--muted);font-size:.9rem}
+#finder .btn.ghost{border:1px solid #cfded2}
+#finder .btn-row{margin-top:22px}
+/* same calm treatment for SMS builder / GPA calculator outputs */
+[data-sms-builder] .output,#gpa-calc .output{background:#f7faf7;border:1px solid #dfeadd}
+[data-sms-builder] label,#gpa-calc label{font-size:.88rem;font-weight:620;color:#33513e}

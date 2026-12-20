@@ -12,7 +12,7 @@
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <style>/*crumbs-critical*/nav.crumbs{padding-top:14px;font-size:.92rem}nav.crumbs ol{list-style:none!important;margin:0!important;padding:5px 7px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;max-width:100%;background:rgba(255,255,255,.9);border:1px solid #cfe3d4;border-radius:999px;box-shadow:0 2px 10px rgba(0,77,56,.08)}nav.crumbs li{display:inline-flex;align-items:center;list-style:none!important}nav.crumbs li::marker{content:""}nav.crumbs li+li::before{content:"\203A";color:#7d9a86;font-weight:800;margin:0 3px}nav.crumbs a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 11px;border-radius:999px;color:#004d38;font-weight:730;text-decoration:none}nav.crumbs [aria-current="page"]{display:inline-flex;align-items:center;min-height:40px;padding:6px 11px;color:#52665a;font-weight:780}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When will the Technical Board SSC Vocational Result 2027 be published?", "acceptedAnswer": {"@type": "Answer", "text": "All 11 boards publish at the same time. The official date has not been announced yet; it is expected in May/June 2027."}}, {"@type": "Question", "name": "What is the Technical Board SMS code?", "acceptedAnswer": {"@type": "Answer", "text": "The code is TEC. Send SSC TEC Roll 2027 to 16222 \u2014 for example SSC TEC 123456 2027. Charge about Tk 2.50\u20132.78."}}, {"@type": "Question", "name": "How do I get my Technical Board marksheet?", "acceptedAnswer": {"@type": "Answer", "text": "On eboardresults.com choose the SSC (Vocational) examination, year 2027 and Technical Board, set Individual Result, and enter roll and registration numbers."}}, {"@type": "Question", "name": "How did Technical Board do in SSC 2026?", "acceptedAnswer": {"@type": "Answer", "text": "In SSC 2026, Technical Board recorded a 58.2% pass rate (rank #8 of 11 boards) with 3,951 GPA-5 achievers, as reported from the official briefing."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rahatkdp.github.io/ssc-result-2027/"}, {"@type": "ListItem", "position": 2, "name": "Boards", "item": "https://rahatkdp.github.io/ssc-result-2027/boards.html"}, {"@type": "ListItem", "position": 3, "name": "Technical Board", "item": "https://rahatkdp.github.io/ssc-result-2027/technical-board-ssc-vocational-result-2027.html"}]}</script>
@@ -38,25 +38,24 @@
 <div class="card stat"><div class="lab">Examination</div><div class="num" style="font-size:1.35rem;padding-top:8px">SSC (Vocational)</div><div class="lab">2027 session</div></div>
 </div><p class="note">Sources: SSC 2026 figures as reported from the Education Ministry / Inter-Education Board briefing — <a href="https://www.thedailystar.net/news/bangladesh/education/news/6225-pass-ssc-equivalent-exams-4244231" rel="noopener">The Daily Star, 10 Aug 2026</a>, <a href="https://bdnews24.com/education/9e2fac7adc64" rel="noopener">bdnews24 board table, 10 Aug 2026</a>, <a href="https://www.dhakatribune.com/bangladesh/education/417106/ssc-results-girls-outperform-boys-in-pass-rate" rel="noopener">Dhaka Tribune (girls/boys)</a>. Revised figures after re-scrutiny: <a href="https://www.thedailystar.net/news/bangladesh/education/news/4585-students-who-failed-ssc-now-pass-after-rescrutiny-4269371" rel="noopener">The Daily Star, 10 Sep 2026</a>.</p></section>
 <section><div class="card" id="finder">
-<h2>🔎 Prepare your result check</h2>
-<p class="note">Fill this in and we will point you to the right official website with everything ready to type there. This guide never shows results itself, and your roll and registration numbers stay in your browser — nothing is collected, sent or stored.</p>
-<ol class="stepper"><li><span>1</span>Board &amp; roll</li><li><span>2</span>Marksheet or GPA</li><li><span>3</span>Open official site</li></ol><p class="need-chips"><span class="need-lab">Keep ready:</span><span class="need-chip">🎫 Roll number</span><span class="need-chip">🪪 Registration no.</span><span class="need-chip">🏫 Board name</span></p><form id="result-finder" novalidate>
-<div class="form-grid">
-<div><label for="rf-course">Course</label><select id="rf-course"><option value="ssc">SSC (general boards)</option><option value="dakhil">Dakhil (Madrasah)</option><option value="vocational" selected>SSC Vocational (Technical)</option></select></div>
-<div><label for="rf-exam">Exam type (as shown on official site)</label><select id="rf-exam"><option>SSC/Dakhil/Equivalent</option><option>SSC (Vocational)</option></select></div>
+<h2>Prepare your result check</h2>
+<p class="finder-intro">Choose your board and what you need — we will prepare everything for the official website. Nothing you type is collected, sent or stored.</p>
+<p class="finder-flow">Board &amp; roll <span aria-hidden="true">→</span> Marksheet or GPA <span aria-hidden="true">→</span> Official site</p><form id="result-finder" novalidate>
+<div class="form-grid finder-grid"><div><label for="rf-course">Course</label><select id="rf-course"><option value="ssc">SSC (general boards)</option><option value="dakhil">Dakhil (Madrasah)</option><option value="vocational" selected>SSC Vocational (Technical)</option></select></div>
 <div><label for="rf-year">Exam year</label><select id="rf-year"><option selected>2027</option><option>2026</option></select></div>
 <div><label for="rf-board">Education board</label><select id="rf-board"><option value="DHA|SSC" data-course="ssc">Dhaka Board (DHA)</option><option value="JES|SSC" data-course="ssc">Jashore Board (JES)</option><option value="COM|SSC" data-course="ssc">Cumilla Board (COM)</option><option value="RAJ|SSC" data-course="ssc">Rajshahi Board (RAJ)</option><option value="BAR|SSC" data-course="ssc">Barishal Board (BAR)</option><option value="CHI|SSC" data-course="ssc">Chattogram Board (CHI)</option><option value="SYL|SSC" data-course="ssc">Sylhet Board (SYL)</option><option value="TEC|SSC" data-course="vocational" selected>Technical Board (TEC)</option><option value="DIN|SSC" data-course="ssc">Dinajpur Board (DIN)</option><option value="MYM|SSC" data-course="ssc">Mymensingh Board (MYM)</option><option value="MAD|Dakhil" data-course="dakhil">Madrasah Board (MAD)</option></select></div>
 <div><label for="rf-roll">Roll number</label><input type="text" id="rf-roll" inputmode="numeric" autocomplete="off" placeholder="e.g. 123456"></div>
-<div><label for="rf-reg">Registration number <span class="note">(needed for full marksheet)</span></label><input type="text" id="rf-reg" inputmode="numeric" autocomplete="off" placeholder="e.g. 1234567890"></div>
+<div><label for="rf-reg">Registration number <span class="note">(for full marksheet)</span></label><input type="text" id="rf-reg" inputmode="numeric" autocomplete="off" placeholder="e.g. 1234567890"></div>
+<div><label for="rf-exam">Exam type <span class="note">(as shown on official site)</span></label><select id="rf-exam"><option>SSC/Dakhil/Equivalent</option><option>SSC (Vocational)</option></select></div>
 </div>
-<p style="margin:18px 0 8px"><strong>Where do you want to go?</strong></p>
+<p class="dest-label">What do you need?</p>
 <div class="radio-row">
 <label class="radio-card"><input type="radio" name="rf-dest" value="marksheet" checked> <strong>Full marksheet</strong><br><span class="note">eboardresults.com — subject marks, grades and GPA. Needs roll + registration.</span></label>
 <label class="radio-card"><input type="radio" name="rf-dest" value="quick"> <strong>Quick GPA</strong><br><span class="note">educationboardresults.gov.bd — GPA and pass/fail with roll number.</span></label>
 </div>
-<div class="output"><div class="note">Your details, ready to type on the official site:</div><p id="rf-summary" style="margin:6px 0"></p>
+<div class="output"><div class="output-label">Ready to type on the official site</div><p id="rf-summary" style="margin:6px 0"></p>
 <button class="btn ghost" type="button" data-copy="rf-summary">Copy my details</button></div>
-<div class="output"><div class="note">No internet on result day? Send this SMS to <strong>16222</strong> instead (about Tk 2.50–2.78):</div>
+<div class="output"><div class="output-label">Or by SMS to <strong>16222</strong> <span class="note">(about Tk 2.50–2.78)</span></div>
 <p style="margin:6px 0"><code id="rf-sms">SSC DHA 123456 2027</code></p>
 <button class="btn ghost" type="button" data-copy="rf-sms">Copy SMS</button> <a class="btn green" id="rf-sms-link" href="sms:16222">Open SMS app</a></div>
 <p class="error" id="rf-error" role="alert"></p>
@@ -76,7 +75,7 @@
 <a href="check-by-sms.html">Full SMS guide →</a></div>
 </div></section>
 <section><div class="card" data-sms-builder>
-<h2>💬 SMS builder</h2>
+<h2>SMS builder</h2>
 <p class="note">Pick your board, type your roll, and copy the exact message. Send it to <strong>16222</strong> after the result is published — the reply brings your GPA and pass/fail status, not the full marksheet. Charge is about Tk 2.50–2.78 including VAT, depending on operator.</p>
 <div class="form-grid">
 <div><label for="board-sms-board">Board</label><select id="board-sms-board" data-sms-board><option value="DHA|SSC" data-course="ssc">Dhaka Board (DHA)</option><option value="JES|SSC" data-course="ssc">Jashore Board (JES)</option><option value="COM|SSC" data-course="ssc">Cumilla Board (COM)</option><option value="RAJ|SSC" data-course="ssc">Rajshahi Board (RAJ)</option><option value="BAR|SSC" data-course="ssc">Barishal Board (BAR)</option><option value="CHI|SSC" data-course="ssc">Chattogram Board (CHI)</option><option value="SYL|SSC" data-course="ssc">Sylhet Board (SYL)</option><option value="TEC|SSC" data-course="vocational" selected>Technical Board (TEC)</option><option value="DIN|SSC" data-course="ssc">Dinajpur Board (DIN)</option><option value="MYM|SSC" data-course="ssc">Mymensingh Board (MYM)</option><option value="MAD|Dakhil" data-course="dakhil">Madrasah Board (MAD)</option></select></div>
@@ -113,7 +112,7 @@
 </div>
 <p class="disclaimer"><strong>Disclaimer:</strong> This is an independent information guide made for SSC, Dakhil and SSC (Vocational) students. It does not publish results, cannot show your result or marksheet, and is not affiliated with any education board, the Ministry of Education, or any government authority. Always confirm your result on the official websites above, or by SMS to 16222. <a href="about.html">About this guide &amp; privacy</a>.</p>
 </div></footer>
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 <nav class="bottom-bar" aria-label="Quick actions"><a href="check-online.html"><span aria-hidden="true">🌐</span>Online</a><a href="check-by-sms.html"><span aria-hidden="true">💬</span>SMS</a><a href="boards.html"><span aria-hidden="true">🏫</span>Boards</a><a href="faq.html"><span aria-hidden="true">❓</span>FAQ</a></nav>
 </body>
 </html>

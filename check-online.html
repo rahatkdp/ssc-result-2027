@@ -12,7 +12,7 @@
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <style>/*crumbs-critical*/nav.crumbs{padding-top:14px;font-size:.92rem}nav.crumbs ol{list-style:none!important;margin:0!important;padding:5px 7px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;max-width:100%;background:rgba(255,255,255,.9);border:1px solid #cfe3d4;border-radius:999px;box-shadow:0 2px 10px rgba(0,77,56,.08)}nav.crumbs li{display:inline-flex;align-items:center;list-style:none!important}nav.crumbs li::marker{content:""}nav.crumbs li+li::before{content:"\203A";color:#7d9a86;font-weight:800;margin:0 3px}nav.crumbs a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 11px;border-radius:999px;color:#004d38;font-weight:730;text-decoration:none}nav.crumbs [aria-current="page"]{display:inline-flex;align-items:center;min-height:40px;padding:6px 11px;color:#52665a;font-weight:780}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which official site shows the full marksheet?", "acceptedAnswer": {"@type": "Answer", "text": "eboardresults.com, with Result Type set to Individual Result and both roll and registration numbers entered."}}, {"@type": "Question", "name": "What if eboardresults.com does not load?", "acceptedAnswer": {"@type": "Answer", "text": "Wait a few minutes and try again, use educationboardresults.gov.bd for your GPA, or send the SMS to 16222. The rush is worst in the first hour after publication."}}, {"@type": "Question", "name": "Can I save or print my marksheet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Once it loads, use your browser Print option and choose Save as PDF, and keep a screenshot as backup."}}, {"@type": "Question", "name": "Is there an official app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the Education Board Results app works like the portal. Install it before result day; only trust the official app, and never pay anyone to check your result \u2014 the official check is free online."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rahatkdp.github.io/ssc-result-2027/"}, {"@type": "ListItem", "position": 2, "name": "Check Online", "item": "https://rahatkdp.github.io/ssc-result-2027/check-online.html"}]}</script>
@@ -32,25 +32,24 @@
 <h1>Check SSC Result 2027 <span class="grad">online</span></h1>
 <p class="lead">Two official portals publish the result for free. One gives the full marksheet, the other a quick GPA. Prepare your details below, then follow the steps on the official site.</p></div>
 <section><div class="card" id="finder">
-<h2>🔎 Prepare your result check</h2>
-<p class="note">Fill this in and we will point you to the right official website with everything ready to type there. This guide never shows results itself, and your roll and registration numbers stay in your browser — nothing is collected, sent or stored.</p>
-<ol class="stepper"><li><span>1</span>Board &amp; roll</li><li><span>2</span>Marksheet or GPA</li><li><span>3</span>Open official site</li></ol><p class="need-chips"><span class="need-lab">Keep ready:</span><span class="need-chip">🎫 Roll number</span><span class="need-chip">🪪 Registration no.</span><span class="need-chip">🏫 Board name</span></p><form id="result-finder" novalidate>
-<div class="form-grid">
-<div><label for="rf-course">Course</label><select id="rf-course"><option value="ssc" selected>SSC (general boards)</option><option value="dakhil">Dakhil (Madrasah)</option><option value="vocational">SSC Vocational (Technical)</option></select></div>
-<div><label for="rf-exam">Exam type (as shown on official site)</label><select id="rf-exam"><option>SSC/Dakhil/Equivalent</option><option>SSC (Vocational)</option></select></div>
+<h2>Prepare your result check</h2>
+<p class="finder-intro">Choose your board and what you need — we will prepare everything for the official website. Nothing you type is collected, sent or stored.</p>
+<p class="finder-flow">Board &amp; roll <span aria-hidden="true">→</span> Marksheet or GPA <span aria-hidden="true">→</span> Official site</p><form id="result-finder" novalidate>
+<div class="form-grid finder-grid"><div><label for="rf-course">Course</label><select id="rf-course"><option value="ssc" selected>SSC (general boards)</option><option value="dakhil">Dakhil (Madrasah)</option><option value="vocational">SSC Vocational (Technical)</option></select></div>
 <div><label for="rf-year">Exam year</label><select id="rf-year"><option selected>2027</option><option>2026</option></select></div>
 <div><label for="rf-board">Education board</label><select id="rf-board"><option value="DHA|SSC" data-course="ssc">Dhaka Board (DHA)</option><option value="JES|SSC" data-course="ssc">Jashore Board (JES)</option><option value="COM|SSC" data-course="ssc">Cumilla Board (COM)</option><option value="RAJ|SSC" data-course="ssc">Rajshahi Board (RAJ)</option><option value="BAR|SSC" data-course="ssc">Barishal Board (BAR)</option><option value="CHI|SSC" data-course="ssc">Chattogram Board (CHI)</option><option value="SYL|SSC" data-course="ssc">Sylhet Board (SYL)</option><option value="TEC|SSC" data-course="vocational">Technical Board (TEC)</option><option value="DIN|SSC" data-course="ssc">Dinajpur Board (DIN)</option><option value="MYM|SSC" data-course="ssc">Mymensingh Board (MYM)</option><option value="MAD|Dakhil" data-course="dakhil">Madrasah Board (MAD)</option></select></div>
 <div><label for="rf-roll">Roll number</label><input type="text" id="rf-roll" inputmode="numeric" autocomplete="off" placeholder="e.g. 123456"></div>
-<div><label for="rf-reg">Registration number <span class="note">(needed for full marksheet)</span></label><input type="text" id="rf-reg" inputmode="numeric" autocomplete="off" placeholder="e.g. 1234567890"></div>
+<div><label for="rf-reg">Registration number <span class="note">(for full marksheet)</span></label><input type="text" id="rf-reg" inputmode="numeric" autocomplete="off" placeholder="e.g. 1234567890"></div>
+<div><label for="rf-exam">Exam type <span class="note">(as shown on official site)</span></label><select id="rf-exam"><option>SSC/Dakhil/Equivalent</option><option>SSC (Vocational)</option></select></div>
 </div>
-<p style="margin:18px 0 8px"><strong>Where do you want to go?</strong></p>
+<p class="dest-label">What do you need?</p>
 <div class="radio-row">
 <label class="radio-card"><input type="radio" name="rf-dest" value="marksheet" checked> <strong>Full marksheet</strong><br><span class="note">eboardresults.com — subject marks, grades and GPA. Needs roll + registration.</span></label>
 <label class="radio-card"><input type="radio" name="rf-dest" value="quick"> <strong>Quick GPA</strong><br><span class="note">educationboardresults.gov.bd — GPA and pass/fail with roll number.</span></label>
 </div>
-<div class="output"><div class="note">Your details, ready to type on the official site:</div><p id="rf-summary" style="margin:6px 0"></p>
+<div class="output"><div class="output-label">Ready to type on the official site</div><p id="rf-summary" style="margin:6px 0"></p>
 <button class="btn ghost" type="button" data-copy="rf-summary">Copy my details</button></div>
-<div class="output"><div class="note">No internet on result day? Send this SMS to <strong>16222</strong> instead (about Tk 2.50–2.78):</div>
+<div class="output"><div class="output-label">Or by SMS to <strong>16222</strong> <span class="note">(about Tk 2.50–2.78)</span></div>
 <p style="margin:6px 0"><code id="rf-sms">SSC DHA 123456 2027</code></p>
 <button class="btn ghost" type="button" data-copy="rf-sms">Copy SMS</button> <a class="btn green" id="rf-sms-link" href="sms:16222">Open SMS app</a></div>
 <p class="error" id="rf-error" role="alert"></p>
@@ -110,7 +109,7 @@
 </div>
 <p class="disclaimer"><strong>Disclaimer:</strong> This is an independent information guide made for SSC, Dakhil and SSC (Vocational) students. It does not publish results, cannot show your result or marksheet, and is not affiliated with any education board, the Ministry of Education, or any government authority. Always confirm your result on the official websites above, or by SMS to 16222. <a href="about.html">About this guide &amp; privacy</a>.</p>
 </div></footer>
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 <nav class="bottom-bar" aria-label="Quick actions"><a href="check-online.html"><span aria-hidden="true">🌐</span>Online</a><a href="check-by-sms.html"><span aria-hidden="true">💬</span>SMS</a><a href="boards.html"><span aria-hidden="true">🏫</span>Boards</a><a href="faq.html"><span aria-hidden="true">❓</span>FAQ</a></nav>
 </body>
 </html>
